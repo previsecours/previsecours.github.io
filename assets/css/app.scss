@@ -154,10 +154,35 @@ a.logo {
 .responsive-iframe {
   width: 720px; 
   height: 400px; 
+  object-fit: cover;
 }
 
 @media (max-width: 767px) {
     .responsive-iframe {
       width: 100%; 
+      height: auto;
     }
+}
+
+.video-link {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.video-link::after {
+  content: "\25B6";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 72px;
+  height: 72px;
+  line-height: 72px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 32px;
+  text-align: center;
+  pointer-events: none;
 }
