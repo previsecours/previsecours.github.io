@@ -35,7 +35,7 @@
               </h2>
               <p>
                   {% if page.video %}
-                    <iframe class="responsive-iframe" width="420" height="315" src="{{ page.video }}" frameborder="0" allowfullscreen></iframe>
+                    <a class="video-link" href="{{ page.video }}" target="_blank" rel="noopener"><img class="responsive-iframe" src="{{ page.video_thumbnail }}" alt="{{ page.video_title }}"></a>
                   {% endif %}
               </p>
             </div>
@@ -56,10 +56,10 @@
         {% include footer.html %}
 
         <script src="/assets/javascript/main.js"></script>
-        <script src="/assets/javascript/jquery-3.1.1.min.js"></script>
+        <script src="/assets/javascript/jquery-3.7.1.min.js"></script>
 
         <script>
-            $('.nav-toggle').bind('click', function(){
+            $('.nav-toggle').on('click', function(){
                 var menus = $(this).siblings(".nav-menu");
                 if(menus.hasClass('is-active')){
                     menus.removeClass('is-active');
